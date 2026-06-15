@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Drop | Premium E-Commerce Solutions</title>
+    <!-- Tailwind CSS for rapid modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spaceBlack: '#0B0F19',
+                        slateCard: '#161F30',
+                        neonCyan: '#00F2FE',
+                        electricPurple: '#9B51E0'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="bg-spaceBlack text-white antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="bg-neonCyan text-spaceBlack text-center py-2 text-xs font-bold tracking-wider uppercase">
+        🛸 GRAND LAUNCH SALE – 50% OFF & FREE SHIPPING IN PAKISTAN TODAY!
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="border-b border-gray-800 bg-spaceBlack/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchPage('home')">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCyan to-electricPurple flex items-center justify-center font-bold text-spaceBlack">N</div>
+                <span class="text-xl font-bold tracking-wide uppercase">Nebula <span class="text-neonCyan">Drop</span></span>
+            </div>
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide text-gray-300">
+                <button onclick="switchPage('home')" class="nav-link text-neonCyan hover:text-neonCyan transition">Home</button>
+                <button onclick="switchPage('drops')" class="nav-link hover:text-neonCyan transition">Our Drops</button>
+                <button onclick="switchPage('track')" class="nav-link hover:text-neonCyan transition">Track Order</button>
+                <button onclick="switchPage('support')" class="nav-link hover:text-neonCyan transition">Support</button>
+            </nav>
+            <!-- Cart Button -->
+            <div class="relative cursor-pointer hover:text-neonCyan transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span class="absolute -top-2 -right-2 bg-electricPurple text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE 1: HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="py-24 text-center bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slateCard via-spaceBlack to-spaceBlack">
+            <div class="max-w-3xl mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+                    The Future of <br><span class="bg-gradient-to-r from-neonCyan to-electricPurple bg-clip-text text-transparent">Global Dropshipping</span>
+                </h1>
+                <p class="text-gray-400 md:text-lg mb-8 font-light">
+                    Directly importing top-rated viral gear and tech essentials straight to your doorstep. All prices listed in PKR with instant localized fulfillment tracking.
+                </p>
+                <button onclick="switchPage('drops')" class="bg-neonCyan text-spaceBlack font-bold px-8 py-4 rounded-full shadow-[0_0_20px_rgba(0,242,254,0.4)] hover:shadow-[0_0_30px_rgba(0,242,254,0.7)] transition tracking-wide">
+                    EXPLORE THE DROPS 🚀
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: OUR DROPS (PRODUCT CATALOG) -->
+    <div id="drops" class="page">
+        <main class="container mx-auto px-6 py-12">
+            <h2 class="text-3xl font-bold tracking-wide mb-2">Imported Amazon Drops 🔥</h2>
+            <p class="text-gray-400 text-sm mb-8">Hand-picked premium products sync-fulfilled via top tier logistics.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="bg-slateCard rounded-2xl overflow-hidden border border-gray-800 p-5 flex flex-col justify-between">
+                    <div class="aspect-square bg-gray-950 rounded-xl flex items-center justify-center text-5xl mb-4">🛸</div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-white">Cosmic Galaxy Ambient Projector</h3>
+                        <p class="text-xs text-gray-500 mt-1">Source: Amazon Top Seller</p>
+                        <span class="text-xl font-bold text-neonCyan block mt-3">Rs. 8,500</span>
+                    </div>
+                    <button class="w-full mt-4 bg-gray-800 hover:bg-neonCyan hover:text-spaceBlack text-white font-bold py-2.5 rounded-xl transition">Add to Cart</button>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="bg-slateCard rounded-2xl overflow-hidden border border-gray-800 p-5 flex flex-col justify-between">
+                    <div class="aspect-square bg-gray-950 rounded-xl flex items-center justify-center text-5xl mb-4">⌨️</div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-white">Ultra-Slim RGB Mechanical Keyboard</h3>
+                        <p class="text-xs text-gray-500 mt-1">Source: Amazon Top Seller</p>
+                        <span class="text-xl font-bold text-neonCyan block mt-3">Rs. 14,200</span>
+                    </div>
+                    <button class="w-full mt-4 bg-gray-800 hover:bg-neonCyan hover:text-spaceBlack text-white font-bold py-2.5 rounded-xl transition">Add to Cart</button>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="bg-slateCard rounded-2xl overflow-hidden border border-gray-800 p-5 flex flex-col justify-between">
+                    <div class="aspect-square bg-gray-950 rounded-xl flex items-center justify-center text-5xl mb-4">🎧</div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-white">Pro Wireless ANC Audio Headset</h3>
+                        <p class="text-xs text-gray-500 mt-1">Source: Amazon Top Seller</p>
+                        <span class="text-xl font-bold text-neonCyan block mt-3">Rs. 19,500</span>
+                    </div>
+                    <button class="w-full mt-4 bg-gray-800 hover:bg-neonCyan hover:text-spaceBlack text-white font-bold py-2.5 rounded-xl transition">Add to Cart</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PAGE 3: TRACK ORDER -->
+    <div id="track" class="page">
+        <main class="max-w-md mx-auto px-6 py-20 text-center">
+            <div class="text-4xl mb-4">📦</div>
+            <h2 class="text-3xl font-bold mb-2">Track Your Drop</h2>
+            <p class="text-gray-400 text-sm mb-8">Enter your tracking number or tracking email to monitor your package shipping route.</p>
+            <div class="space-y-4">
+                <input type="text" placeholder="Tracking ID (e.g., NB-109283-PK)" class="w-full bg-slateCard border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neonCyan transition">
+                <button class="w-full bg-neonCyan text-spaceBlack font-bold py-3 rounded-xl shadow-lg hover:bg-white transition">Find My Package</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- PAGE 4: SUPPORT -->
+    <div id="support" class="page">
+        <main class="max-w-lg mx-auto px-6 py-16">
+            <h2 class="text-3xl font-bold text-center mb-2">Customer Support Portal</h2>
+            <p class="text-gray-400 text-sm text-center mb-8">Have issues with an imported product? Leave a message below, our agent will assist you within 24 hours.</p>
+            <form class="bg-slateCard p-8 rounded-2xl border border-gray-800 space-y-5" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2 font-bold">Full Name</label>
+                    <input type="text" placeholder="Your Name" class="w-full bg-spaceBlack border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neonCyan transition" required>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2 font-bold">Email Address</label>
+                    <input type="email" placeholder="name@domain.com" class="w-full bg-spaceBlack border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neonCyan transition" required>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2 font-bold">Message / Inquiry</label>
+                    <textarea rows="4" placeholder="Describe your delivery issue or question..." class="w-full bg-spaceBlack border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neonCyan transition" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-electricPurple text-white font-bold py-3 rounded-xl hover:bg-opacity-80 transition">Submit Support Ticket</button>
+            </form>
+        </main>
+    </div>
+
+    <!-- TRUST FOOTER -->
+    <footer class="bg-slateCard border-t border-gray-800 py-12 text-gray-400 text-sm">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+                <div class="text-3xl mb-2">🚚</div>
+                <h4 class="text-white font-semibold">Tracked Drops</h4>
+                <p class="text-xs max-w-xs mx-auto mt-1">Real-time localized international fulfillment tracking pipeline.</p>
+            </div>
+            <div>
+                <div class="text-3xl mb-2">🔒</div>
+                <h4 class="text-white font-semibold">Secure Checkout</h4>
+                <p class="text-xs max-w-xs mx-auto mt-1">Fully protected regional payment configurations.</p>
+            </div>
+            <div>
+                <div class="text-3xl mb-2">💬</div>
+                <h4 class="text-white font-semibold">Direct Agent Support</h4>
+                <p class="text-xs max-w-xs mx-auto mt-1">Active customer service dealing directly with product queries.</p>
+            </div>
+        </div>
+        <div class="text-center mt-8 pt-6 border-t border-gray-800 text-xs">
+            &copy; 2026 Nebula Drop. Premium Global E-Commerce.
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PAGE ROUTING SCRIPT -->
+    <script>
+        function switchPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            // Remove highlighting from all links
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('text-neonCyan'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Highlight the clicked active tab link text
+            event.target.classList.add('text-neonCyan');
+        }
+    </script>
+</body>
+</html>
